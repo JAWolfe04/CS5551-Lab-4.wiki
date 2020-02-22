@@ -56,6 +56,159 @@ Deploy the application to android device/ web/ ionic lab. We were unable to depl
 * Display movie page from [The Open Movie Database API](http://www.omdbapi.com/)
 
 # Steps
+Files are summarized here rather than adding code as there is too much to post, only a few code snippets are shown. In addition, only files that are not auto-generated are mentioned.
+
+### Server.js
+This runs the fake backend for adding users and logging in users.
+
+### user.ts
+This file provides the structure for user data.
+
+### app-routing.module.ts
+This file handles overall routing between login, registration and member tabs.
+```typescript
+const routes: Routes = [
+  {
+    path: 'members',
+    loadChildren: () => import('./tabs/tabs.module').then(m => m.TabsPageModule)
+  },
+  {
+    path: '',
+    loadChildren: () => import('./login/login.module').then( m => m.LoginPageModule)
+  },
+  {
+    path: 'register',
+    loadChildren: () => import('./register/register.module').then( m => m.RegisterPageModule)
+  }
+];
+```
+
+### app.component.spec.ts
+This file has two unit tests that were not auto-generated. The first verifies AppComponent was created and the second tests if it has two pages.
+```typescript
+it('should be created', () => {
+    expect(component instanceof AppComponent).toBe(true);
+  });
+
+  it('should have two pages', () => {
+    expect(component.pages.length).toBe(2);
+  });
+```
+
+### tabs.page.html
+This creates the display of the tabs
+
+### tabs-routing.module.ts
+This handles routing between tabs.
+```typescript
+const routes: Routes = [
+  {
+    path: '',
+    component: TabsPage,
+    children: [
+      {
+        path: 'UClassify',
+        children: [
+          {
+            path: '',
+            loadChildren: () =>
+              import('../UClassify/UClassify.module').then(m => m.Tab1PageModule)
+          }
+        ]
+      },
+      {
+        path: 'Movies',
+        children: [
+          {
+            path: '',
+            loadChildren: () =>
+              import('../Movies/Movies.module').then(m => m.Tab2PageModule)
+          }
+        ]
+      },
+      {
+        path: 'Movies/:id',
+        loadChildren: () => import('../movie-details/movie-details.module').then( m => m.MovieDetailsPageModule)
+      },
+      {
+        path: '',
+        redirectTo: 'UClassify',
+        pathMatch: 'full'
+      }
+    ]
+  },
+  {
+    path: '',
+    redirectTo: '/members/UClassify',
+    pathMatch: 'full'
+  }
+];
+```
+
+### auth-response.ts
+This contains the structure for communicating with the server.
+
+### auth.service.ts
+This is major controller for handling logins and registration.
+
+### auth.guard.ts
+This verifies the login is valid and allowed to enter the members tabs.
+
+## Login
+![Login Page](https://github.com/JAWolfe04/CS5551-Lab-4/blob/master/Documentation/Login%20page.png)
+
+### login.page.ts
+This file handles collecting info from the login form and logging in to the members tabs.
+
+### login.page.html
+This displays the login component.
+
+## Registration
+![Registration Page](https://github.com/JAWolfe04/CS5551-Lab-4/blob/master/Documentation/Registration%20page.png)
+
+### register.page.html
+This displays the registration forms.
+
+### register.page.ts
+This file collects the info from the registration form and sends it to the local server.
+
+## UClassify
+![UClassify Page](https://github.com/JAWolfe04/CS5551-Lab-4/blob/master/Documentation/UClassify.png)
+
+### UClassify.page.spec.ts
+This file contains the third unit test. It tests if the page title is 'UClassify'.
+```typescript
+it('should have expected <ion-title> text', () => {
+    fixture.detectChanges();
+    const title = de.nativeElement;
+    expect(title.innerText).toMatch('UClassify',
+        '<ion-title> should say "UClassify"');
+  });
+```
+
+### UClassify.page.html
+This file handles the display of the sentiment analysis by UClassify.
+
+## Movie Search
+![Movie Search](https://github.com/JAWolfe04/CS5551-Lab-4/blob/master/Documentation/Movie%20search.png)
+
+### movie.service.ts
+This handles the movie information between the movie search and movie-details page.
+
+### Movies.page.ts
+This file handles movie searches and routing info to the details page.
+
+### Movies.page.html
+This file handles the display of the Movies search page and result list.
+
+## Movie Details
+![Movie Details](https://github.com/JAWolfe04/CS5551-Lab-4/blob/master/Documentation/Movie%20details.png)
+
+### movie-details.page.ts
+This file handles the routing of info from the movies search results and movie details.
+
+### movie-details.page.html
+This handles the display of movie details.
 
 # Youtube Video
 [![Video Demonstration](https://img.youtube.com/vi/_QE7thr9jY4/0.jpg)](https://www.youtube.com/watch?v=_QE7thr9jY4)
