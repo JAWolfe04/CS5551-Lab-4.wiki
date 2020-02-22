@@ -61,6 +61,9 @@ Deploy the application to android device/ web/ ionic lab. We were unable to depl
 [![Video Demonstration](https://img.youtube.com/vi/_QE7thr9jY4/0.jpg)](https://www.youtube.com/watch?v=_QE7thr9jY4)
 
 # Configuration
+* Requires npm install to run before the project will work
+* Requires npm serve on Server
+* App runs with ionic serve
 
 # Limitations
 * Login can be bypassed by entering the destination url
