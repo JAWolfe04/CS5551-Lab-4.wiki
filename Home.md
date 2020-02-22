@@ -63,6 +63,10 @@ Deploy the application to android device/ web/ ionic lab. We were unable to depl
 # Configuration
 
 # Limitations
+* Login can be bypassed by entering the destination url
+* Does not handle api disconnects
+* Requires local sqlLite server for login/registration to work
+* Does not work offline
 
 # References
 1. [Building an Ionic 4 JWT Login with Tab Bar & Angular Routing](https://devdactic.com/ionic-4-jwt-login/)
